@@ -20,7 +20,7 @@ import os
 
 import numpy as np
 
-from boxer import embeddings_io, metadata
+from pickymate import embeddings_io, metadata
 
 #: Where each particle type keeps its files, relative to the dataset root.
 LAYOUT = {

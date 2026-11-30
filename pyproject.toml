@@ -23,12 +23,11 @@ dependencies = [
 dev = ["pytest", "matplotlib>=3.5"]
 
 [project.scripts]
-# the `pickymate` command; `python tomo_boxer.py` keeps working as well
-pickymate = "tomo_boxer:main"
+# the `pickymate` command; `python -m pickymate` works as well
+pickymate = "pickymate.__main__:main"
 
 [tool.setuptools]
-py-modules = ["tomo_boxer"]
-packages = ["boxer"]
+packages = ["pickymate"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

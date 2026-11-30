@@ -20,7 +20,7 @@ program rather than to a reimplementation of it.
 
 Python 3.10 or later, NumPy, h5py and mrcfile, and an importable PickyMate installation,
 from which the benchmark uses the particle-list and embedding readers
-(`boxer.metadata`, `boxer.embeddings_io`). No other dependency is required; the
+(`pickymate.metadata`, `pickymate.embeddings_io`). No other dependency is required; the
 experiments produce comma-separated tables and leave plotting to the user.
 
 ```bash

@@ -1,7 +1,7 @@
 """The Picks model on its own: no window, no Qt, no files."""
 import time
 
-from boxer.picks import Particle, Picks
+from pickymate.picks import Particle, Picks
 
 
 def consistent(p):

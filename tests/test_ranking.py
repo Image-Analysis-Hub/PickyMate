@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from boxer import ranking
+from pickymate import ranking
 
 
 def test_distances_match_the_formula():

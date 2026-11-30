@@ -8,9 +8,9 @@ import weakref
 import shiboken6
 from PySide6 import QtWidgets
 
-from boxer import categories
-from boxer.session import Session
-from boxer.session_window import SessionController
+from pickymate import categories
+from pickymate.session import Session
+from pickymate.session_window import SessionController
 from conftest import options, write_tomogram
 
 

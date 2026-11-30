@@ -16,7 +16,7 @@ from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 
-from boxer import categories, metadata
+from pickymate import categories, metadata
 from conftest import CLUSTER_A, CLUSTER_B, EMPTY_SPOT, close_window
 
 GOLDEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden")

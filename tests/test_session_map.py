@@ -40,10 +40,10 @@ from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
 
 app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
-from boxer import metadata
-from boxer.session import Session
-from boxer.session_browser import MAX_THUMBNAILS
-from boxer.session_window import SessionController
+from pickymate import metadata
+from pickymate.session import Session
+from pickymate.session_browser import MAX_THUMBNAILS
+from pickymate.session_window import SessionController
 
 NAMES = ["TS_026", "TS_037", "TS_043"]      # TS_043 records another machine's paths
 for t in NAMES:

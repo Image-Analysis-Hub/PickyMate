@@ -6,7 +6,7 @@ Embedding Distance with Confirmed as the reference. The relative score subtracts
 the distance to the rejected picks, which is the application's second reference,
 the one labelled "far from".
 
-The distance itself is the application's own, boxer.ranking.distances -- the
+The distance itself is the application's own, pickymate.ranking.distances -- the
 covariance inverted with a pseudo-inverse, which is what allows a ranking to be
 formed from a reference set smaller than the dimension of the space -- so the
 benchmark cannot drift from what the application computes.
@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from boxer.ranking import MIN_REFERENCE, distances
+from pickymate.ranking import MIN_REFERENCE, distances
 
 __all__ = ["MIN_REFERENCE", "distances", "score", "rank"]
 

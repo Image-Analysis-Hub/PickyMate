@@ -88,7 +88,7 @@ class TomoBoxer(QtWidgets.QMainWindow):
         self.closing = False
         self.options = options
         # Set when this window is one tomogram of a multi-tomogram session
-        # (tomo_boxer.py --session): the controller owns the navigator and
+        # (pickymate/__main__.py --session): the controller owns the navigator and
         # does the switching, the session reads other tomograms' working
         # directories. Both None in ordinary single-tomogram use, and every
         # session feature below is keyed off that.
