@@ -2,10 +2,10 @@
 
 ## Installing
 
-Python 3.10 or later. Straight from GitHub:
+Python 3.10 or later. From PyPI:
 
 ```
-pip install git+https://github.com/Image-Analysis-Hub/PickyMate.git
+pip install pickymate
 ```
 
 or editable from a clone, so that updating the clone needs no reinstall:
