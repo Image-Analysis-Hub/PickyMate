@@ -28,9 +28,9 @@ if not os.path.isdir(DATA):
     sys.exit(0)
 
 app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
-from boxer import categories, metadata
-from boxer.main_window import TomoBoxer
-from boxer.umap_view import points_in_polygon
+from pickymate import categories, metadata
+from pickymate.main_window import TomoBoxer
+from pickymate.umap_view import points_in_polygon
 
 TMP = tempfile.mkdtemp(prefix="pickymate_umap_test_")
 T = "TS_026"

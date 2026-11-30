@@ -1,0 +1,55 @@
+# Publish to PyPI whenever main carries a version PyPI doesn't have yet, then tag it v<version>.
+# To release: bump `version` in pyproject.toml and merge to main. Other pushes to main do nothing.
+# Auth is PyPI Trusted Publishing (set up once on pypi.org), so no token is stored in GitHub.
+name: Publish to PyPI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write   # lets PyPI verify this workflow (Trusted Publishing)
+      contents: write   # lets the job push the version tag
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Is this version new on PyPI?
+        id: check
+        run: |
+          V=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if curl -sf -o /dev/null "https://pypi.org/pypi/pickymate/$V/json"; then
+            echo "pickymate $V is already on PyPI, nothing to publish."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        if: steps.check.outputs.new == 'true'
+        run: |
+          python -m pip install build
+          python -m build
+
+      - name: Publish
+        if: steps.check.outputs.new == 'true'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true   # PyPI's version API is cached; don't fail a quick second push
+
+      - name: Tag
+        if: steps.check.outputs.new == 'true'
+        run: |
+          T=v${{ steps.check.outputs.version }}
+          if git ls-remote --exit-code --tags origin "refs/tags/$T" > /dev/null; then
+            echo "$T already exists, leaving it."
+          else
+            git tag "$T"
+            git push origin "$T"
+          fi

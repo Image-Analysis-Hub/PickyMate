@@ -109,7 +109,7 @@ def gt_matcher(data):
     """is_particle(x, y, z): does a pick land on a deposited ground-truth
     ribosome (within one particle radius)? Used only to colour-code figure
     panels -- the app itself never sees the ground truth."""
-    from boxer import metadata
+    from pickymate import metadata
     gt = np.array(metadata.load_particle_list(
         os.path.join(data, "Ribosomes_GroundTruth/TS_026.txt")), dtype=float)
 
@@ -136,7 +136,7 @@ def mark_grid(grid, pixmap, y_offset, is_ok):
 
 
 def open_curated(data, tmp):
-    from boxer.main_window import TomoBoxer
+    from pickymate.main_window import TomoBoxer
     wd = os.path.join(tmp, "TS_026_picks")
     if not os.path.isdir(wd):
         shutil.copytree(os.path.join(data, "Ribosomes_PickyMate/TS_026_picks"), wd)
@@ -190,7 +190,7 @@ def shot_particle_list(win, out):
     bv.tabs.setCurrentWidget(bv.grid)
     grid = bv.grid
     grab(bv)   # let the deferred grouped rebuild finish first
-    from boxer import categories
+    from pickymate import categories
     # centre the view on an early Confirmed particle: setting the scrollbar
     # is undone by the grouped view's own rebuild cycles, but centering on a
     # concrete item survives them, and the red/green group boundary is what
@@ -223,8 +223,8 @@ def shot_umap(win, out, tmp):
     """The UMAP-selection GIF: the map, a lasso being drawn, the selection
     lighting up, and the UMAP Selection tab it becomes in the Particle
     List."""
-    from boxer import categories
-    from boxer.umap_view import points_in_polygon
+    from pickymate import categories
+    from pickymate.umap_view import points_in_polygon
     win.open_umap_window()
     uw = win.umap_window
     uw.setMinimumSize(760, 700)
@@ -298,7 +298,7 @@ def shot_umap(win, out, tmp):
 def shot_tools(win, out, tmp):
     """Eraser before/after and Select-tool crops from the XY view, on the
     fresh-import state (thousands of raw picks in one set)."""
-    from boxer import categories
+    from pickymate import categories
     cid = next(c for c in win.sets if c not in categories.FIXED_CLASS_IDS)
     # a crowded neighbourhood: the densest picked slice
     zs = [b.z for b in win.boxes if b.classid == cid]
@@ -376,8 +376,8 @@ def shot_tools(win, out, tmp):
 # a mid-triage state: fresh import, a few confirmations, then rank
 # ---------------------------------------------------------------------------
 def shot_ranking(data, out, tmp):
-    from boxer import categories, metadata
-    from boxer.main_window import TomoBoxer
+    from pickymate import categories, metadata
+    from pickymate.main_window import TomoBoxer
     wd = os.path.join(tmp, "fresh_picks")
     o = argparse.Namespace(
         mode="3D", working_dir=wd, particle_lists=None, native_memmap=False,
@@ -517,8 +517,8 @@ def shot_ranking(data, out, tmp):
 
 def write_shortcut_table():
     """Regenerate the shortcut table in docs/keyboard-shortcuts.md from the
-    one canonical list in boxer/shortcuts.py."""
-    from boxer.shortcuts import reference_markdown
+    one canonical list in pickymate/shortcuts.py."""
+    from pickymate.shortcuts import reference_markdown
     path = os.path.join(HERE, "docs", "keyboard-shortcuts.md")
     text = open(path).read()
     begin = text.index("<!-- shortcuts:begin")
@@ -576,8 +576,8 @@ def ranking_gif(out, tmp):
 # ---------------------------------------------------------------------------
 def shot_session(data, out, tmp):
     import csv
-    from boxer.session import Session
-    from boxer.session_window import SessionController
+    from pickymate.session import Session
+    from pickymate.session_window import SessionController
     for t in ("TS_026", "TS_037", "TS_043"):
         dst = os.path.join(tmp, f"{t}_picks")
         if not os.path.isdir(dst):

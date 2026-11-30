@@ -4,7 +4,7 @@
     python umap_worker.py input.npy output.npy [--pca 50] [--neighbors 15]
                           [--min_dist 0.1] [--seed N]
 
-PickyMate runs this for the session map (see boxer/session_map.py), as a
+PickyMate runs this for the session map (see pickymate/session_map.py), as a
 separate process of its own Python: a UMAP fit cannot be interrupted from
 inside, so running it as a process is what lets Cancel stop it, and it
 keeps the interface responsive during the fit. It imports nothing from

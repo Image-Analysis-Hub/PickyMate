@@ -4,9 +4,9 @@ import re
 
 from PySide6 import QtWidgets
 
-from boxer.main_window import TomoBoxer
+from pickymate.main_window import TomoBoxer
 
-BOXER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "boxer")
+BOXER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pickymate")
 # module -> the names its code calls the main window by
 HOLDERS = {"thumb_grid": ["target"], "ranking_panel": ["target"], "umap_view": ["target"],
            "session_browser": ["target"], "session_window": ["win", "old", r"self\.current"]}

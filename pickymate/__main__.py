@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """PickyMate: a standalone tomogram particle-picking tool.
 
-Installed as the `pickymate` command (pip install -e .); `python tomo_boxer.py`
-works the same.
+Installed as the `pickymate` command; `python -m pickymate` works the same.
 
 Usage:
     pickymate --session session.csv [--native_memmap] [...]
@@ -15,7 +14,7 @@ Usage:
 
 Each embedding method has its own pair of flags -- their file formats differ
 enough that naming the method is clearer than having the app guess from an
-extension (see boxer/embeddings_io.py). Give more than one method at once to
+extension (see pickymate/embeddings_io.py). Give more than one method at once to
 rank the same picks by each and compare: the first creates the set, the rest
 attach to those same particles, and every method's full embedding and UMAP
 show up as separate choices in the ranking dropdown. For example:
@@ -32,7 +31,7 @@ manifest with one row per tomogram and the same columns as the flags above
 (tomogram, working_dir, embedded_particle_list, cryosiam_embeddings,
 cryosiam_umap, tomotwin_embeddings, tomotwin_umap, companion_tomogram). A
 navigator lists them and opens one at a time; ranking can then pool the
-Confirmed and Recycle Bin particles of every tomogram. See boxer/session.py.
+Confirmed and Recycle Bin particles of every tomogram. See pickymate/session.py.
 """
 from __future__ import annotations
 
@@ -41,11 +40,11 @@ import sys
 
 from PySide6.QtWidgets import QApplication
 
-from boxer.main_window import TomoBoxer
+from pickymate.main_window import TomoBoxer
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="pickymate", description=__doc__)
     parser.add_argument("tomogram", nargs="?", default=None,
                         help="Tomogram (MRC/REC) to pick particles from (omit with --session)")
     parser.add_argument(
@@ -142,8 +141,8 @@ def main():
 
     app = QApplication(sys.argv)
     if options.session:
-        from boxer.session import Session
-        from boxer.session_window import SessionController
+        from pickymate.session import Session
+        from pickymate.session_window import SessionController
         try:
             session = Session.from_manifest(options.session)
         except (OSError, ValueError) as e:
@@ -151,8 +150,8 @@ def main():
         controller = SessionController(session, options)
         controller.start()
     else:
-        boxer = TomoBoxer(options, datafile=options.tomogram)
-        boxer.show()
+        win = TomoBoxer(options, datafile=options.tomogram)
+        win.show()
     sys.exit(app.exec())
 
 

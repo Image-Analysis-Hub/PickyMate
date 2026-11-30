@@ -71,7 +71,7 @@ The two tomograms (1.8 GB and 0.9 GB) are fetched straight from
 EMPIAR:
 
 ```bash
-cd tutorial/tomograms
+mkdir -p tutorial/tomograms && cd tutorial/tomograms
 wget https://ftp.ebi.ac.uk/empiar/world_availability/10988/data/DEF/tomograms/TS_027.rec
 wget https://ftp.ebi.ac.uk/empiar/world_availability/10988/data/DEF/tomograms/TS_028.rec
 cd ..

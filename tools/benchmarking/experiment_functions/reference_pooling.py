@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from boxer import metadata
+from pickymate import metadata
 
 
 def _rows_of(path):

@@ -21,7 +21,7 @@ import pytest
 import shiboken6
 from PySide6 import QtCore, QtWidgets
 
-from boxer import metadata
+from pickymate import metadata
 
 # the original scripts run their whole test at import -- never collect them
 collect_ignore = ["test_session.py", "test_session_map.py", "test_umap_selection.py"]
@@ -77,7 +77,7 @@ def write_tomogram(folder, name, seed=0):
 
 
 def options(working_dir=None, **flags):
-    """The argparse.Namespace tomo_boxer.py builds, every flag off unless given."""
+    """The argparse.Namespace pickymate/__main__.py builds, every flag off unless given."""
     o = argparse.Namespace(mode="3D", label=None, clean=False, apix=None, working_dir=working_dir,
                            particle_lists=None, native_memmap=False, companion_tomogram=None,
                            embedded_particle_list=None, cryosiam_embeddings=None, cryosiam_umap=None,
@@ -118,7 +118,7 @@ def open_window(qapp):
     ... --tomotwin_embeddings ... --tomotwin_umap ...` would (first_open=True),
     or as a plain `pickymate TS_A.mrc` on its existing working directory.
     Whatever a test leaves open is closed at the end."""
-    from boxer.main_window import TomoBoxer
+    from pickymate.main_window import TomoBoxer
     opened = []
 
     def _open(paths, first_open=True):

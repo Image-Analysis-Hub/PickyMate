@@ -26,9 +26,9 @@ if not os.path.isdir(DATA):
     sys.exit(0)
 
 app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
-from boxer import categories, metadata
-from boxer.session import Session
-from boxer.session_window import SessionController
+from pickymate import categories, metadata
+from pickymate.session import Session
+from pickymate.session_window import SessionController
 
 TMP = tempfile.mkdtemp(prefix="pickymate_session_test_")
 OPENED = ["TS_026", "TS_037"]         # initialised: copies of real working dirs

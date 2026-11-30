@@ -302,7 +302,7 @@ class UmapWindow(QtWidgets.QWidget):
     """The map window of the open tomogram; see the module docstring.
 
     In a multi-tomogram session the "Map" list also offers maps of *all*
-    the session's tomograms together (boxer/session_map.py), computed on
+    the session's tomograms together (pickymate/session_map.py), computed on
     demand in the background. On such a map a selection spans every
     tomogram: the open one's selected particles go to its "UMAP Selection"
     tab as usual, the others' are written to their own working directories

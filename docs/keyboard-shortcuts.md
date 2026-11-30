@@ -1,6 +1,6 @@
 # Keyboard Shortcuts
 
-<!-- shortcuts:begin -- generated from boxer/shortcuts.py by docs/make_figures.py; do not edit the table by hand -->
+<!-- shortcuts:begin -- generated from pickymate/shortcuts.py by docs/make_figures.py; do not edit the table by hand -->
 | Action | Shortcut |
 |---|---|
 | Add particle | Click empty space (tomogram view, Pick tool) |
